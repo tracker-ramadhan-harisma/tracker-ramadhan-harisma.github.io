@@ -1,0 +1,19 @@
+{
+  "name": "Tracker Ramadhan HARISMA",
+  "short_name": "HARISMA",
+  "description": "Tracker kegiatan Ramadhan 1448 H HARISMA Masjid Al-Muslimin",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#123220",
+  "theme_color": "#123220",
+  "icons": [
+    { "src": "icon-192.webp", "sizes": "192x192", "type": "image/webp", "purpose": "any" },
+    { "src": "icon-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" },
+    { "src": "icon-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Pelaksanaan & dokumen", "short_name": "Kegiatan", "url": "kegiatan.html" }
+  ]
+}
