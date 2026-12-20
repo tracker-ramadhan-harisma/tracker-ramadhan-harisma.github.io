@@ -225,7 +225,7 @@ table.t{width:100%;border-collapse:collapse;background:var(--card);border:1px so
 </div></section>
 <div id="printOv" role="dialog" aria-modal="true" aria-label="Pratinjau cetak"><div class="tb"><b id="pTitle"></b><button class="btn" type="button" id="pGo">Cetak / simpan PDF</button><button class="lnk" type="button" id="pClose">Tutup</button><small>Di situs tracker, tombol ini membuka jendela cetak browser; pilih "Simpan sebagai PDF" untuk menyimpan. Yang terlihat di bawah adalah pratinjau hasil cetaknya.</small></div><div id="pPages"></div></div>
 
-<footer><div class="w"\1>Data di halaman ini tersimpan di spreadsheet tracker panitia. Perubahan tersimpan otomatis untuk bagian yang boleh diubah oleh kode kamu. <a href="./" style="color:var(--hi)">Kembali ke beranda tracker</a></div></footer>
+<footer><div class="w">Data di halaman ini tersimpan di spreadsheet tracker panitia. Perubahan tersimpan otomatis untuk bagian yang boleh diubah oleh kode kamu. <a href="./" style="color:var(--hi)">Kembali ke beranda tracker</a></div></footer>
 
 <script>
 {
@@ -504,7 +504,7 @@ function lpjPages(onlyB){const KEU=keuData();const pages=[],keu=KEU.masuk.reduce
 
 /* ---------- render & events ---------- */
 let TGL=[],TGALL=false;
-function renderTugas(){const el=$('tugas');if(!ROLE){el.hidden=true;dispatchEvent(new CustomEvent('tugas',{detail:0}));return}
+function renderTugas(){const el=$('tugas');if(!ROLE){el.hidden=true;try{localStorage.removeItem('tgK')}catch(_){}dispatchEvent(new CustomEvent('tugas',{detail:0}));return}
  const lv=ROLE.lv,tm=ROLE.team,all=lv==='pimpinan'||lv==='sekretaris',T=iso(new Date()),L=[],has=t=>all||tm===t;
  const LG=[];if(all){const nb=LOG.filter(l=>l.st!=='Siap'),nk=new Set(nb.map(l=>l.k)).size;if(nb.length)LG.push({ic:'📦',t:`Logistik: ${nb.length} barang belum siap di ${nk} kegiatan`,p:'logistik',tab:'rekap'})}else for(const p of PROGS){if(!(p.t===tm||(tm==='khidmah'&&p.id==='logistik')))continue;const lg=LOG.filter(l=>l.k===p.id),nb=lg.filter(l=>l.st!=='Siap').length;if(nb)LG.push({ic:'📦',t:`Logistik ${p.id==='logistik'?'umum':p.n}: ${nb} dari ${lg.length} belum siap`,p:p.id,tab:p.tabs.includes('logistik')?'logistik':p.tabs[0]})}
  if(has('fikrah')){if(!SANTRI.length)L.push({ic:'🧒',t:'Daftar santri kulsub belum diisi',p:'kulsub',tab:'santri'});
@@ -517,7 +517,7 @@ function renderTugas(){const el=$('tugas');if(!ROLE){el.hidden=true;dispatchEven
  if(has('khidmah')){const lim=addD(T,7),n=KONTEN.filter(k=>k.tg>=T&&k.tg<=lim&&!['Terjadwal','Tayang'].includes(k.s)).length;if(n)L.push({ic:'📱',t:`${n} konten minggu ini belum siap tayang`,p:'kreatif',tab:'konten'})}
  if(all){const n=SURAT.filter(s=>s.st==='Draf').length;if(n)L.push({ic:'✉️',t:`${n} surat masih draf`,h:'surat'})}
  if(T>='2027-03-09'){const k={ketua:'ketua',sekretaris:'sek',bendahara:'bend'}[ROLE.id]||(lv==='divisi'?tm:null);if(k&&!(LPJ.ev[k]||{}).e)L.push({ic:'📝',t:'Evaluasi LPJ untuk bagianmu belum diisi',h:'lpj'})}
- L.push(...LG);TGL=L;el.hidden=false;const N=6;
+ L.push(...LG);TGL=L;el.hidden=false;const N=6;try{localStorage.setItem('tgK',JSON.stringify(L.map(x=>({ic:x.ic,t:x.t,u:x.p?`kegiatan.html?p=${x.p}&t=${x.tab}#pelaksanaan`:'kegiatan.html#'+x.h}))));if(parent!==window)parent.postMessage({tgK:1},location.origin)}catch(_){}
  el.innerHTML=`<div class="tg"><h3>✅ Tugas saya <small>· ${esc(ROLE.label||ROLE.id)}</small></h3>${L.length?`<ul>${L.slice(0,TGALL?L.length:N).map((x,i)=>`<li><button type="button" data-tg="${i}"><i aria-hidden="true">${x.ic}</i><span>${esc(x.t)}</span></button></li>`).join('')}</ul>${L.length>N?`<button type="button" class="lnk" data-tgall="1" style="margin-top:4px">${TGALL?'Tampilkan lebih sedikit':'Tampilkan semua ('+L.length+')'}</button>`:''}`:'<p class="ok" style="margin:0">Belum ada yang perlu diisi untuk bagianmu di halaman ini.</p>'}</div>`;
  dispatchEvent(new CustomEvent('tugas',{detail:L.length}))}
 $('tugas').addEventListener('click',e=>{if(e.target.closest('[data-tgall]')){TGALL=!TGALL;renderTugas();return}const b=e.target.closest('[data-tg]');if(!b)return;const x=TGL[+b.dataset.tg];if(!x)return;

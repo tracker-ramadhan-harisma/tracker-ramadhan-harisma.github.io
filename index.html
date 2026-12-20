@@ -686,11 +686,11 @@ function renderTugas(){const el=$('tugas');if(!el)return;if(!ROLE){el.hidden=tru
  if(all){const nx=MT.find(([id,iso])=>dleft(iso)>=0&&dleft(iso)<=7&&!val(id,false));if(nx&&!ANN.some(a=>a.tanggal===nx[1]))L.push({ic:'📢',h:`${esc(nx[2])} ${esc(fmtD(nx[1]))}: pengumuman rapat belum dibuat`,go:'pengumuman'});
   const pr=MT.filter(m=>/rapat/i.test(m[2])&&dleft(m[1])<0&&dleft(m[1])>=-7).pop();if(pr&&!NOT.some(n=>n.tanggal===pr[1]))L.push({ic:'📝',h:`Notulensi ${esc(pr[2])} ${esc(fmtD(pr[1]))} belum ditulis`,go:'notulen'})}
  TGL=L;el.hidden=false;
- $('tgBox').innerHTML=`<h3>✅ Tugas saya <small>· ${esc(ROLE.label||ROLE.id||'')}</small></h3>${L.length?`<ul>${L.map((x,i)=>`<li><button type="button" data-tg="${i}"><i aria-hidden="true">${x.ic}</i><span>${x.h}</span></button></li>`).join('')}</ul>`:'<p class="ok" style="margin:0 0 6px">Tidak ada yang mendesak di halaman ini.</p>'}<ul><li><a href="kegiatan.html#tugas"><i aria-hidden="true">📄</i><span>Tugas rundown, logistik, presensi, surat, dan LPJ ada di halaman Kegiatan &amp; surat →</span></a></li></ul>`;
+ $('tgBox').innerHTML=`<h3>✅ Tugas saya <small>· ${esc(ROLE.label||ROLE.id||'')}</small></h3><p class="ok" style="margin:-4px 0 6px;font-size:13px">Keuangan, donatur, dan rapat</p>${L.length?`<ul>${L.map((x,i)=>`<li><button type="button" data-tg="${i}"><i aria-hidden="true">${x.ic}</i><span>${x.h}</span></button></li>`).join('')}</ul>`:'<p class="ok" style="margin:0 0 6px">Tidak ada yang mendesak di keuangan, donatur, dan rapat.</p>'}`;
  dispatchEvent(new CustomEvent('tugas',{detail:L.length}))}
 $('tgBox').addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;const x=TGL[+b.dataset.tg];if(!x)return;
  if(x.tm){team=x.tm;renderFilters();renderProgs()}if(x.dt){dteam=x.dt;renderDonF();renderDonors()}
- setOpen(x.go,true);const s=$(x.go);s&&s.scrollIntoView({behavior:'smooth',block:'start'})});
+ if(window.appGo)appGo(x.go);else{setOpen(x.go,true);const s=$(x.go);s&&s.scrollIntoView({behavior:'smooth',block:'start'})}});
 function renderAll(){if(editing()){pend=true;return}renderAnn();renderTugas();renderSteps();renderFilters();renderAttn();renderProgs();renderFin();renderTpoc();renderDonors();renderTL();renderNot();renderAbs();renderRekap();renderTop();renderSecSum()}
 
 /* ---- cetak laporan ---- */
