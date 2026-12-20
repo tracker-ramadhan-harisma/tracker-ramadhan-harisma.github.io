@@ -152,6 +152,7 @@ nav .subnav .w{display:flex;gap:2px;padding-block:4px}
 .acts{display:flex;gap:6px;margin-top:6px}
 .past{margin-top:6px}.past summary{cursor:pointer;color:var(--mut);font-weight:600;min-height:32px}.past .ann{opacity:.8;margin-top:10px;border-left-color:var(--line)}
 </style>
+<section id="tugas" hidden><div class="w"><div class="tg" id="tgBox"></div></div></section>
 <section id="pengumuman"><div class="w">
  <h2>Pengumuman rapat</h2>
  <p class="sub">Jadwal rapat terdekat dari sekretaris. Rapat yang sudah lewat tersimpan di bawah.</p>
@@ -392,15 +393,24 @@ td select:disabled,td input:disabled{opacity:.65}
 .jc{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:20px;display:grid;gap:6px}
 .jc svg{width:40px;height:40px;color:var(--hi)}.jc b{font-size:17px}.jc span{font-size:14px;color:var(--mut)}
 .soon{justify-self:start;font-size:12px;font-weight:700;background:var(--gold);color:#1b2a20;border-radius:99px;padding:3px 10px}
+.jc a.go{justify-self:start;font-size:13px;font-weight:700;color:var(--hi)}
+#tugas{padding-block:18px 0}
+.tg{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:14px 18px}
+.tg h3{margin:0 0 8px;font-size:17px}.tg h3 small{font-weight:500;color:var(--mut);font-size:13px}
+.tg ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tg li button,.tg li a{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:flex-start;width:100%;padding:8px 6px;border-radius:10px;cursor:pointer;color:var(--ink);font-size:14.5px;line-height:1.4}
+.tg li button:hover,.tg li a:hover{background:var(--soft)}.tg li button:focus-visible,.tg li a:focus-visible{outline:2px solid var(--gold)}
+.tg .late{color:var(--red);font-weight:600}.tg .ok{color:var(--mut)}.tg li i{font-style:normal;flex:none;width:1.4em;text-align:center}
+@media(max-width:600px){#dt tr{grid-template-columns:1fr 1fr;column-gap:10px;row-gap:2px}#dt td{padding-inline-start:0!important}#dt td::before{float:none;display:block;width:auto;margin:0 0 1px}#dt td:nth-child(1),#dt td:nth-child(6),#dt td:nth-child(7){grid-column:1/-1}#dt td:nth-child(1)::before,#dt td:nth-child(2)::before,#dt td:nth-child(3)::before,#dt td:nth-child(7)::before{display:none}#dt td:nth-child(2),#dt td:nth-child(3){font-size:12px;color:var(--mut);margin-top:-2px}#dt td:nth-child(2),#dt td:nth-child(4){grid-column:1}#dt td:nth-child(3),#dt td:nth-child(5){grid-column:2}#dt td:nth-child(6)::before{display:none}#dt .fu{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}}
 footer{padding:24px 0;font-size:13px;color:var(--mut)}
 </style>
 <section id="jadwal"><div class="w">
  <h2>Jadwal petugas</h2>
- <p class="sub">Jadwal harian selama Ramadhan akan tampil di sini.</p>
+ <p class="sub">Jadwal harian ada di halaman Kegiatan &amp; surat. Jadwal imam Subuh menyusul.</p>
  <div class="jg">
-  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><b>Kuliah Subuh</b><span>Pemateri dan mentor harian</span><em class="soon">Segera hadir</em></div>
-  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a7 7 0 1 0 7 9 6 6 0 0 1-7-9z"/></svg><b>Tarawih</b><span>Imam, doa, kamilin, penghitung</span><em class="soon">Segera hadir</em></div>
-  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="6"/><path d="M4 21h16M12 3v4"/></svg><b>Takjil</b><span>Jadwal warga per RT dan piket panitia</span><em class="soon">Segera hadir</em></div>
+  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><b>Kuliah Subuh</b><span>Pemateri dan mentor harian</span><a class="go" href="kegiatan.html?p=kulsub&amp;t=materi#pelaksanaan">Buka jadwal →</a></div>
+  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a7 7 0 1 0 7 9 6 6 0 0 1-7-9z"/></svg><b>Tarawih</b><span>Imam, doa, kamilin, penghitung</span><a class="go" href="kegiatan.html?p=tarawih#pelaksanaan">Buka jadwal →</a></div>
+  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="6"/><path d="M4 21h16M12 3v4"/></svg><b>Takjil</b><span>Jadwal warga per RT dan piket panitia</span><a class="go" href="kegiatan.html?p=takjil#pelaksanaan">Buka jadwal →</a></div>
   <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19h18M6 19V11a6 6 0 0 1 12 0v8M12 5V3"/></svg><b>Imam Subuh</b><span>Imam shalat Subuh harian</span><em class="soon">Segera hadir</em></div>
  </div>
 </div></section>
@@ -658,7 +668,30 @@ function renderTop(){
  $('next').textContent=up?`Agenda terdekat: ${up[1]} · ${fmtD(up[0])} (${dleft(up[0])===0?'hari ini':dleft(up[0])+' hari lagi'})`:'Selamat Idul Fitri';
 }
 function editing(){const a=document.activeElement;return a&&a.matches&&a.matches('#progs input:not([type=checkbox]),#dt select,#dt input:not([type=checkbox]),#dt textarea')}
-function renderAll(){if(editing()){pend=true;return}renderAnn();renderSteps();renderFilters();renderAttn();renderProgs();renderFin();renderTpoc();renderDonors();renderTL();renderNot();renderAbs();renderRekap();renderTop();renderSecSum()}
+let TGL=[];
+function renderTugas(){const el=$('tugas');if(!el)return;if(!ROLE){el.hidden=true;dispatchEvent(new CustomEvent('tugas',{detail:0}));return}
+ const l=lv(),tm=ROLE.team,all=l==='pimpinan'||l==='sekretaris',L=[];
+ if(l!=='bendahara'){let open=0;const dl=[];for(const p of P){if(!(all||PT[p[0]]===tm))continue;for(const i of progOf(p).items){if(i.d)continue;open++;const m=metaOf(i.id),c=dueCls(m,false);if(c)dl.push({p,i,m,c})}}
+  dl.sort((a,b)=>String(a.m.due).localeCompare(String(b.m.due)));
+  dl.slice(0,5).forEach(x=>L.push({ic:x.c==='late'?'⏰':'📌',h:`<span class="${x.c==='late'?'late':''}">${esc(dueTxt(x.m,false))}</span> · ${esc(x.i.t)} <span class="ok">(${esc(x.p[1])})</span>`,go:'kegiatan',tm:all?'all':tm}));
+  if(open)L.push({ic:'📋',h:`${open} tugas ${all?'semua tim':'timmu'} belum dicentang`,go:'kegiatan',tm:all?'all':tm})}
+ const lab=Object.keys(TEAM_OF_LABEL).find(k=>TEAM_OF_LABEL[k]===tm);
+ const dn=DONORS.filter(d=>all||l==='bendahara'||TEAM_OF_LABEL[d.tim]===tm);
+ if(l==='bendahara'){const pl=dn.filter(d=>d.status!=='Diterima'&&d.status!=='Ditolak'&&+d.nominal>0).length;if(pl)L.push({ic:'💵',h:`${pl} donatur sudah berkomitmen, catat saat dana diterima`,go:'donatur'});
+  const nn=FIN.filter(f=>f.jenis==='pengeluaran'&&!f.nota).length;if(nn)L.push({ic:'🧾',h:`${nn} pengeluaran belum ada foto nota`,go:'keuangan'});
+  const tp=FIN.filter(f=>f.jenis==='tpoc').map(f=>f.tanggal).filter(isD).sort().pop(),ds=tp?daysSince(tp):null;if(ds===null||ds>7)L.push({ic:'🪙',h:tp?`Setoran TPOC terakhir ${ds} hari lalu`:'Belum ada setoran TPOC tercatat',go:'tpoc'})}
+ else{const fu=dn.filter(needFU).length,nb=dn.filter(d=>(d.status||ST[0])===ST[0]).length;
+  if(fu)L.push({ic:'🔔',h:`${fu} donatur perlu follow-up`,go:'donatur',dt:'__fu'});
+  if(nb)L.push({ic:'🤝',h:`${nb} donatur ${all?'':'timmu '}belum dihubungi`,go:'donatur',dt:all||!lab?'all':lab})}
+ if(all){const nx=MT.find(([id,iso])=>dleft(iso)>=0&&dleft(iso)<=7&&!val(id,false));if(nx&&!ANN.some(a=>a.tanggal===nx[1]))L.push({ic:'📢',h:`${esc(nx[2])} ${esc(fmtD(nx[1]))}: pengumuman rapat belum dibuat`,go:'pengumuman'});
+  const pr=MT.filter(m=>/rapat/i.test(m[2])&&dleft(m[1])<0&&dleft(m[1])>=-7).pop();if(pr&&!NOT.some(n=>n.tanggal===pr[1]))L.push({ic:'📝',h:`Notulensi ${esc(pr[2])} ${esc(fmtD(pr[1]))} belum ditulis`,go:'notulen'})}
+ TGL=L;el.hidden=false;
+ $('tgBox').innerHTML=`<h3>✅ Tugas saya <small>· ${esc(ROLE.label||ROLE.id||'')}</small></h3>${L.length?`<ul>${L.map((x,i)=>`<li><button type="button" data-tg="${i}"><i aria-hidden="true">${x.ic}</i><span>${x.h}</span></button></li>`).join('')}</ul>`:'<p class="ok" style="margin:0 0 6px">Tidak ada yang mendesak di halaman ini.</p>'}<ul><li><a href="kegiatan.html#tugas"><i aria-hidden="true">📄</i><span>Tugas rundown, logistik, presensi, surat, dan LPJ ada di halaman Kegiatan &amp; surat →</span></a></li></ul>`;
+ dispatchEvent(new CustomEvent('tugas',{detail:L.length}))}
+$('tgBox').addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;const x=TGL[+b.dataset.tg];if(!x)return;
+ if(x.tm){team=x.tm;renderFilters();renderProgs()}if(x.dt){dteam=x.dt;renderDonF();renderDonors()}
+ setOpen(x.go,true);const s=$(x.go);s&&s.scrollIntoView({behavior:'smooth',block:'start'})});
+function renderAll(){if(editing()){pend=true;return}renderAnn();renderTugas();renderSteps();renderFilters();renderAttn();renderProgs();renderFin();renderTpoc();renderDonors();renderTL();renderNot();renderAbs();renderRekap();renderTop();renderSecSum()}
 
 /* ---- cetak laporan ---- */
 function buildReport(){const F=finAgg(),a={},r={};for(const f of FIN){const n=+f.nominal||0;if(f.jenis==='anggaran')a[f.kegiatan]=(a[f.kegiatan]||0)+n;if(f.jenis==='pengeluaran')r[f.kegiatan]=(r[f.kegiatan]||0)+n}
