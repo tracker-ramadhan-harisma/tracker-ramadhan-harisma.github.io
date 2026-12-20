@@ -15,7 +15,7 @@
     ['beranda', '🏠', 'Beranda', [['beranda', 'i', 'Ringkasan']]],
     ['keuangan', '💰', 'Keuangan', [['keuangan', 'i', '💵 Pemasukan & pengeluaran'], ['tpoc', 'i', '🪙 TPOC'], ['donatur', 'i', '🤝 Donatur']]],
     ['sekretaris', '✉️', 'Sekretaris', [['pengumuman', 'i', '📢 Pengumuman rapat'], ['rapat', 'i', '🗓️ Timeline rapat'], ['notulen', 'i', '📝 Notulensi'], ['surat', 'k', '✉️ Surat'], ['lpj', 'k', '📘 LPJ']]],
-    ['kegiatan', '📋', 'Kegiatan', [['pelaksanaan', 'k', '🕒 Pelaksanaan'], ['kegiatan', 'i', '✅ Progres tim'], ['jadwal', 'i', '👥 Jadwal petugas']]],
+    ['kegiatan', '📋', 'Kegiatan', [['kegiatan', 'i', '✅ Checklist progres'], ['pelaksanaan', 'k', '🕒 Pelaksanaan kegiatan'], ['jadwal', 'i', '👥 Jadwal petugas']]],
     ['tugas', '✅', 'Tugas saya', [['tugas', 'i', 'Tugas saya']]]
   ];
   const url = (id, p) => p === 'i' ? (id === 'beranda' ? './' : './#' + id) : 'kegiatan.html#' + id;
@@ -46,7 +46,7 @@
   // bagian yang diatur per tampilan
   const secs = HERE.map(id => $(id)).filter(Boolean);
   const hero = isK ? [] : [document.querySelector('header.hero'), (document.querySelector('.figs') || {}).parentElement].filter(Boolean);
-  const first = hero[0] || secs[0];
+  const first = hero[0] || secs.slice().sort((a, b) => a.compareDocumentPosition(b) & 2 ? 1 : -1)[0];
   const vt = document.createElement('div'); vt.id = 'vtabs'; vt.className = 'w'; vt.setAttribute('role', 'navigation'); vt.setAttribute('aria-label', 'Sub-menu');
   if (first) first.parentNode.insertBefore(vt, first);
 
