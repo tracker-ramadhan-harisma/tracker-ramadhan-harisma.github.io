@@ -674,10 +674,17 @@ function renderRekap(){const meets=NOT.filter(n=>n.absensi&&Object.keys(n.absens
  const rows=names.map(nm=>{let H=0,I=0,A=0;for(const m of meets){const s=m.absensi[nm];if(s==='H')H++;else if(s==='I')I++;else if(s==='A')A++}return{nm,H,I,A,pct:Math.round(H/meets.length*100)}}).sort((a,b)=>b.pct-a.pct||a.nm.localeCompare(b.nm));
  $('rekSub').textContent=`Dari ${meets.length} rapat yang punya data absensi`;
  $('rekTbl').innerHTML=`<thead><tr><th>Nama</th><th class="n">Hadir</th><th class="n">Izin</th><th class="n">Alpa</th><th class="n">Kehadiran</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.nm)}</td><td class="n">${r.H}</td><td class="n">${r.I}</td><td class="n">${r.A}</td><td class="n">${r.pct}%</td></tr>`).join('')}</tbody>`}
+function notText(n){const isi=String(n.isi||'').replace(/\r/g,'');const a=n.absensi||{};const g=s=>Object.keys(a).filter(k=>a[k]===s);
+ const L=['*NOTULENSI '+String(n.judul||'Rapat').toUpperCase()+'*',isD(n.tanggal)?fmtL(n.tanggal):'',''];
+ if(!/^\s*KEHADIRAN/m.test(isi)){const H=g('H'),I=g('I'),A=g('A');
+  if(H.length||I.length||A.length){L.push('*KEHADIRAN*');if(H.length)L.push('Hadir ('+H.length+'): '+H.join(', ')+'.');if(I.length)L.push('Izin ('+I.length+'): '+I.join(', ')+'.');if(A.length)L.push('Tidak hadir ('+A.length+'): '+A.join(', ')+'.');L.push('')}
+  else if(n.hadir||n.izin){L.push('Kehadiran: '+(+n.hadir||0)+' hadir, '+(+n.izin||0)+' izin','')}}
+ isi.split('\n').forEach(s=>{const t=s.trim();L.push(t&&((t.length>3&&t===t.toUpperCase()&&/[A-Z]/.test(t))||/^Tim \S+ [—–-] /.test(t))&&!/^[-*•\d]/.test(t)?'*'+t+'*':s.replace(/\s+$/,''))});
+ L.push('','Sekretaris Panitia Ramadhan 1448 H HARISMA');return L.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
 function renderNot(){
  const list=[...NOT].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal))),w=canMeet();
  const pv=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3).join(' · ');
- $('notList').innerHTML=list.map(n=>`<details class="not" data-id="${esc(n.id)}" ${NOPEN.has(n.id)?'open':''}><summary><b>${esc(n.judul||'Rapat')}</b><span>${esc(fmtL(n.tanggal))}${(n.hadir||n.izin)?` · ${+n.hadir||0} hadir, ${+n.izin||0} izin`:''}</span><span class="pv">${esc(pv(n.isi))}</span></summary>${absList(n.absensi)}<div class="pre">${esc(n.isi)}</div>${w?`<div class="acts"><button class="lnk" data-ne="${esc(n.id)}">Ubah</button><button class="lnk red" data-nd="${esc(n.id)}">Hapus</button></div>`:''}</details>`).join('')||'<p style="color:#dfe8d6">Belum ada notulensi.</p>';
+ $('notList').innerHTML=list.map(n=>`<details class="not" data-id="${esc(n.id)}" ${NOPEN.has(n.id)?'open':''}><summary><b>${esc(n.judul||'Rapat')}</b><span>${esc(fmtL(n.tanggal))}${(n.hadir||n.izin)?` · ${+n.hadir||0} hadir, ${+n.izin||0} izin`:''}</span><span class="pv">${esc(pv(n.isi))}</span></summary>${absList(n.absensi)}<div class="pre">${esc(n.isi)}</div><div class="acts"><a class="lnk" href="https://wa.me/?text=${encodeURIComponent(notText(n))}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><button class="lnk" data-nc="${esc(n.id)}">Salin teks</button>${w?`<button class="lnk" data-ne="${esc(n.id)}">Ubah</button><button class="lnk red" data-nd="${esc(n.id)}">Hapus</button>`:''}</div></details>`).join('')||'<p style="color:#dfe8d6">Belum ada notulensi.</p>';
 }
 
 function renderTop(){
@@ -813,7 +820,8 @@ $('notCloseAll').addEventListener('click',()=>{NOPEN.clear();renderNot()});
 $('annList').addEventListener('toggle',e=>{if(e.target.id==='pastBox')pastOpen=e.target.open},true);
 $('donAddF').addEventListener('submit',e=>{e.preventDefault();const nama=$('daNama').value.trim();if(!nama)return;
  sub('donAddF','daBtn',{action:'addDonor',nama,jenis:$('daJenis').value,tim:$('daTim').value,keterangan:$('daKet').value.trim()},()=>{$('daNama').value='';$('daKet').value='';setSync('Donatur ditambahkan')})});
-$('notList').addEventListener('click',e=>{const ed=e.target.closest('[data-ne]'),dl=e.target.closest('[data-nd]');
+$('notList').addEventListener('click',async e=>{const cp=e.target.closest('[data-nc]');if(cp){const n=NOT.find(x=>x.id===cp.dataset.nc);if(!n)return;try{await navigator.clipboard.writeText(notText(n));cp.textContent='Tersalin ✓';setTimeout(()=>cp.textContent='Salin teks',2000)}catch(_){setSync('Gagal menyalin, salin manual dari notulensi')}return}
+ const ed=e.target.closest('[data-ne]'),dl=e.target.closest('[data-nd]');
  if(ed){const n=NOT.find(x=>x.id===ed.dataset.ne);if(!n)return;$('notId').value=n.id;$('notJudul').value=n.judul;$('notTgl').value=isD(n.tanggal)?n.tanggal:'';$('notHadir').value=n.hadir||'';$('notIzin').value=n.izin||'';$('notIsi').value=n.isi;ABS={...(n.absensi||{})};renderAbs();$('notBox').open=true;$('notBox').scrollIntoView({behavior:'smooth'})}
  if(dl&&confirm('Hapus notulensi ini?'))api({action:'delNot',id:dl.dataset.nd})});
 

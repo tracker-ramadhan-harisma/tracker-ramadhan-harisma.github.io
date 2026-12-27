@@ -331,7 +331,7 @@ const DOCTEAM={lomba:'fikrah',takjil:'atha',tarawih:'qudwah',konten:'khidmah'};
 function can(k){if(!ROLE||!k)return false;const lv=ROLE.lv,tm=ROLE.team;if(lv==='pimpinan'||lv==='sekretaris')return true;if(k==='*log')return tm==='khidmah';let m;
  if((m=k.match(/^lpj\.ev\.([a-z]+)$/)))return m[1]===(lv==='bendahara'?'bend':tm);if(lv!=='divisi')return false;
  if((m=k.match(/^(rd|tor|log)\.([a-z]+)$/))){const p=PROGS.find(x=>x.id===m[2]);return!!p&&(p.t===tm||(m[1]==='log'&&tm==='khidmah'))}
- if(/^kulsub\./.test(k))return tm==='fikrah';return DOCTEAM[k]===tm}
+ if(/^kulsub\./.test(k))return true;return DOCTEAM[k]===tm}
 function pe(){const p=PROGS.find(x=>x.id===PID);return MODE&&can(panelDoc(p,TAB))}
 function renderPanel(){const p=PROGS.find(x=>x.id===PID);if(!p.tabs.includes(TAB))TAB=p.tabs[0];EDIT=pe();
  $('panel').innerHTML=`<div class="ph"><div><h3>${esc(p.n)}</h3><p>Tim ${esc(TIM[p.t])} · ${esc(p.d)}</p></div><span class="who">${esc(canTxt(p))}</span></div>
@@ -529,6 +529,7 @@ function renderTugas(){const el=$('tugas');if(!ROLE){el.hidden=true;try{localSto
   const nm=MAT.filter(m=>d0(m.d).getDay()!==0&&(!m.mc||!m.qr||!m.p)).length;if(nm)L.push({ic:'🎤',t:`${nm} hari kulsub belum lengkap MC, qari, atau pemateri qultum`,p:'kulsub',tab:'materi'});
   if(KDAYS.includes(T)&&!PRES[T])L.push({ic:'✏️',t:'Presensi kulsub hari ini belum diisi',p:'kulsub',tab:'santri'});
   if(T>'2027-02-14'&&LOMBA.some(l=>!l.juara[0]))L.push({ic:'🏆',t:'Daftar juara lomba belum lengkap',p:'lomba',tab:'juara'})}
+ if(!has('fikrah')&&lv==='divisi'&&KDAYS.includes(T)&&!PRES[T])L.push({ic:'✏️',t:'Presensi kulsub hari ini belum diisi',p:'kulsub',tab:'santri'});
  if(has('atha')){const n=TAKJIL.filter(x=>!x.rt||!x.div).length;if(n)L.push({ic:'🍲',t:`${n} hari takjil belum ada penyedia atau divisi piket`,p:'takjil',tab:'takjil'});const td=TAKJIL.find(x=>x.d===T);if(td&&td.p.some(q=>q.h===null))L.push({ic:'✏️',t:'Kehadiran piket takjil hari ini belum dicatat',p:'takjil',tab:'takjil'})}
  if(has('qudwah')){const n=TARAWIH.filter(x=>!x.im).length;if(n)L.push({ic:'🕌',t:`${n} malam tarawih belum ada imam`,p:'tarawih',tab:'tarawih'});const tw=TARAWIH.find(x=>x.d===T);if(tw&&!tw.act)L.push({ic:'✏️',t:'Imam tarawih malam ini belum dicatat',p:'tarawih',tab:'tarawih'})}
  if(has('khidmah')){const lim=addD(T,7),n=KONTEN.filter(k=>k.tg>=T&&k.tg<=lim&&!['Terjadwal','Tayang'].includes(k.s)).length;if(n)L.push({ic:'📱',t:`${n} konten minggu ini belum siap tayang`,p:'kreatif',tab:'konten'})}
