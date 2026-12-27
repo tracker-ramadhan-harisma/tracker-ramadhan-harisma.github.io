@@ -155,9 +155,10 @@ nav .subnav .w{display:flex;gap:2px;padding-block:4px}
 <section id="tugas" hidden><div class="w"><div class="tg" id="tgBox"></div></div></section>
 <section id="pengumuman"><div class="w">
  <h2>Pengumuman rapat</h2>
- <p class="sub">Jadwal rapat terdekat dari sekretaris. Rapat yang sudah lewat tersimpan di bawah.</p>
+ <p class="sub">Rapat umum dari sekretaris dan rapat divisi dari ketua divisi. Rapat yang sudah lewat tersimpan di bawah.</p>
  <details class="box" id="annBox" hidden><summary>Buat atau ubah pengumuman</summary>
   <form class="frm" id="annF"><input type="hidden" id="annId">
+   <label class="full">Jenis rapat<select id="annTim"></select></label>
    <label class="full">Judul<input id="annJudul" required maxlength="150" placeholder="Rapat Umum Ramadhan 1448 H"></label>
    <label>Tanggal<input id="annTgl" type="date" required></label>
    <label>Waktu<input id="annWaktu" maxlength="60" placeholder="08.30 - Selesai"></label>
@@ -369,9 +370,10 @@ td select:disabled,td input:disabled{opacity:.65}
 </style>
 <section id="notulen"><div class="w">
  <h2>Notulensi rapat</h2>
- <p class="sub">Catatan tiap rapat dari sekretaris, terbaru di paling atas. Klik judul untuk membuka atau menutup.</p>
+ <p class="sub">Catatan rapat umum dan rapat divisi, terbaru di paling atas. Klik judul untuk membuka atau menutup.</p>
  <details class="box" id="notBox" hidden><summary>Tulis atau ubah notulensi</summary>
   <form class="frm" id="notF"><input type="hidden" id="notId">
+   <label class="full">Jenis rapat<select id="notTim"></select></label>
    <label class="full">Judul rapat<input id="notJudul" maxlength="150" required placeholder="Rapat Umum: follow up progress"></label>
    <label>Tanggal<input id="notTgl" type="date" required></label>
    <label>Hadir / izin<span style="display:flex;gap:8px"><input id="notHadir" type="number" min="0" placeholder="Hadir"><input id="notIzin" type="number" min="0" placeholder="Izin"></span></label>
@@ -383,7 +385,8 @@ td select:disabled,td input:disabled{opacity:.65}
   </form></details>
  <div class="nctl"><button type="button" class="lnk" id="notOpenAll">Buka semua</button><button type="button" class="lnk" id="notCloseAll">Tutup semua</button></div>
  <div id="notList"></div>
- <details class="not rek" id="rekBox"><summary><b>Rekap kehadiran anggota</b><span id="rekSub">Dari rapat yang punya data absensi</span></summary><div class="scroll"><table id="rekTbl"></table></div></details>
+ <details class="not rek" id="rekBox"><summary><b>Rekap kehadiran anggota</b><span id="rekSub">Dari rapat yang punya data absensi</span></summary><div class="rekf"><label>Tampilkan <select id="rekTim" aria-label="Pilih jenis rapat"></select></label><a href="kegiatan.html?p=hadirrekap#pelaksanaan">Rekap kehadiran semua kegiatan →</a></div><div class="scroll"><table id="rekTbl"></table></div></details>
+ <style>.rtim{display:inline-block;font-size:12px;font-weight:600;background:#d4a53733;color:inherit;border:1px solid #d4a53799;border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:middle}.rekf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0}.rekf select{margin-left:6px;border-radius:8px;padding:6px 8px;min-height:38px;font:inherit}.rekf a{color:#d4a537;font-weight:600}</style>
  <div class="bph"><span>Ketua Pelaksana <b>Richo Hasbilah</b></span><span>Wakil Ketua <b>Wandi Raihan</b></span><span>Sekretaris <b>Denissa Ayu F., Senia</b></span><span>Bendahara <b>Shakira Keyla P.</b></span></div>
 </div></section>
 
@@ -417,12 +420,12 @@ footer{padding:24px 0;font-size:13px;color:var(--mut)}
 </style>
 <section id="jadwal"><div class="w">
  <h2>Jadwal petugas</h2>
- <p class="sub">Jadwal harian ada di halaman Kegiatan &amp; surat. Jadwal imam Subuh menyusul.</p>
+ <p class="sub">Jadwal harian ada di halaman Pelaksanaan kegiatan.</p>
  <div class="jg">
   <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><b>Kuliah Subuh</b><span>Pemateri dan mentor harian</span><a class="go" href="kegiatan.html?p=kulsub&amp;t=materi#pelaksanaan">Buka jadwal →</a></div>
   <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a7 7 0 1 0 7 9 6 6 0 0 1-7-9z"/></svg><b>Tarawih</b><span>Imam, doa, kamilin, penghitung</span><a class="go" href="kegiatan.html?p=tarawih#pelaksanaan">Buka jadwal →</a></div>
   <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="6"/><path d="M4 21h16M12 3v4"/></svg><b>Takjil</b><span>Jadwal warga per RT dan piket panitia</span><a class="go" href="kegiatan.html?p=takjil#pelaksanaan">Buka jadwal →</a></div>
-  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19h18M6 19V11a6 6 0 0 1 12 0v8M12 5V3"/></svg><b>Imam Subuh</b><span>Imam shalat Subuh harian</span><em class="soon">Segera hadir</em></div>
+  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19h18M6 19V11a6 6 0 0 1 12 0v8M12 5V3"/></svg><b>Imam Subuh</b><span>Imam shalat Subuh harian (tim Qudwah)</span><a class="go" href="kegiatan.html?p=subuh#pelaksanaan">Buka jadwal →</a></div>
  </div>
 </div></section>
 <div id="report"></div>
@@ -481,6 +484,7 @@ let KEY='';try{KEY=localStorage.getItem('harisma_kode')||''}catch(e){}
 const val=(k,d)=>S[k]!==undefined?S[k]:d;
 const lv=()=>ROLE?ROLE.lv:'';
 const canTask=p=>lv()==='pimpinan'||lv()==='sekretaris'||(lv()==='bendahara'&&PT[p]==='bph')||(lv()==='divisi'&&PT[p]===ROLE.team);
+const canMeetTim=t=>canMeet()||(lv()==='divisi'&&!!t&&t===ROLE.team);const TIMRAPAT=t=>t?'Rapat divisi '+(TN[t]||t):'';
 const myTeam=()=>!ROLE?'':lv()==='divisi'?ROLE.team:'bph';
 const PTIM=['Top Man','Fikrah','Atha','Qudwah','Widad','Khidmah'];let PEDIT='';
 const canMeet=()=>lv()==='pimpinan'||lv()==='sekretaris';
@@ -508,7 +512,7 @@ tick();setInterval(tick,1000);
 /* ---- auth UI ---- */
 function renderAuth(){
  $('who').innerHTML=ROLE?`<span class="rb">${esc(ROLE.label)}</span><button class="lnk" id="logout">Keluar</button>`:`<button class="lnk" id="loginBtn">Masuk panitia</button>`;
- $('annBox').hidden=!canMeet();$('notBox').hidden=!canMeet();$('finBox').hidden=!canFin();
+ $('annBox').hidden=!(canMeet()||lv()==='divisi');$('notBox').hidden=!(canMeet()||lv()==='divisi');{const o=canMeet()?[['','Rapat umum (seluruh panitia)'],...TEAMS.filter(t=>t[0]!=='bph').map(([k,n])=>[k,'Rapat divisi '+n])]:lv()==='divisi'?[[ROLE.team,'Rapat divisi '+TN[ROLE.team]]]:[];for(const id of['annTim','notTim']){const el=$(id),v=el.value;el.innerHTML=o.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');if(o.some(x=>x[0]===v))el.value=v}}$('finBox').hidden=!canFin();
  $('donWrap').hidden=false;$('donLocked').hidden=true;
  if(ROLE){const opts=TIM_LABELS.filter(t=>lv()!=='divisi'||TEAM_OF_LABEL[t]===ROLE.team);$('daTim').innerHTML=opts.map(t=>`<option>${esc(t)}</option>`).join('')}
  if(ROLE)$('loginPanel').hidden=true;
@@ -521,16 +525,16 @@ function sapa(){const j=new Date().getHours();return j<11?'pagi':j<15?'siang':j<
 function annText(a){const w=String(a.waktu||'').trim(),wt=w&&!/[-–]|selesai/i.test(w)?w+' - Selesai':w;
  const ag=String(a.isi||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>/^\d+[.)]/.test(s)?s:'- '+s.replace(/^[-*•]\s*/,''));
  return ['*'+String(a.judul||'Rapat').toUpperCase()+'*','',
-  'Bismillah.. selamat '+sapa()+' aa/teteh dan teman-teman semuaa! Dimohon kehadirannya untuk seluruh Panitia Ramadhan pada:','',
+  'Bismillah.. selamat '+sapa()+' aa/teteh dan teman-teman semuaa! Dimohon kehadirannya untuk '+(a.tim?'seluruh anggota Tim '+(TN[a.tim]||a.tim):'seluruh Panitia Ramadhan')+' pada:','',
   ...(isD(a.tanggal)?['Hari/tanggal : '+fmtL(a.tanggal)]:[]),...(wt?['Waktu : '+wt]:[]),...(a.tempat?['Tempat : '+a.tempat]:[]),
   ...(ag.length?['','*Pembahasan Rapat:*',...ag]:[]),
-  '','Konfirmasi kehadiran: '+KONFIRMASI,'',
+  '','Konfirmasi kehadiran: '+(a.tim?'Ketua Divisi '+(TN[a.tim]||a.tim):KONFIRMASI),'',
   'Diharapkan semua dapat hadir tepat waktu dengan toleransi keterlambatan 15 menit. Terima kasih banyak semuanya! Semangat terus menuju Ramadhan!','',
   'Info & progres Ramadhan: '+SITE].join('\n')}
 function renderAnn(){
  const list=[...ANN].sort((a,b)=>String(a.tanggal).localeCompare(String(b.tanggal)));
  const up=list.filter(a=>!isD(a.tanggal)||dleft(a.tanggal)>=0),past=list.filter(a=>isD(a.tanggal)&&dleft(a.tanggal)<0).reverse();
- const card=a=>`<article class="ann"><div class="annD"><b>${isD(a.tanggal)?day(a.tanggal).getDate():'–'}</b><span>${isD(a.tanggal)?day(a.tanggal).toLocaleDateString('id-ID',{month:'short'}):''}</span></div><div><h3>${esc(a.judul)}</h3><p class="meta">${[fmtL(a.tanggal),a.waktu,a.tempat].filter(Boolean).map(esc).join(' · ')}${isD(a.tanggal)&&dleft(a.tanggal)>=0?` · <b>${dleft(a.tanggal)===0?'hari ini':dleft(a.tanggal)+' hari lagi'}</b>`:''}</p>${a.isi?`<p class="pre">${esc(a.isi)}</p>`:''}<div class="acts"><a class="lnk" href="https://wa.me/?text=${encodeURIComponent(annText(a))}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><button class="lnk" data-ac="${esc(a.id)}">Salin teks</button>${canMeet()?`<button class="lnk" data-ae="${esc(a.id)}">Ubah</button><button class="lnk red" data-ad="${esc(a.id)}">Hapus</button>`:''}</div></div></article>`;
+ const card=a=>`<article class="ann"><div class="annD"><b>${isD(a.tanggal)?day(a.tanggal).getDate():'–'}</b><span>${isD(a.tanggal)?day(a.tanggal).toLocaleDateString('id-ID',{month:'short'}):''}</span></div><div><h3>${esc(a.judul)}${a.tim?` <span class="rtim">${esc(TIMRAPAT(a.tim))}</span>`:''}</h3><p class="meta">${[fmtL(a.tanggal),a.waktu,a.tempat].filter(Boolean).map(esc).join(' · ')}${isD(a.tanggal)&&dleft(a.tanggal)>=0?` · <b>${dleft(a.tanggal)===0?'hari ini':dleft(a.tanggal)+' hari lagi'}</b>`:''}</p>${a.isi?`<p class="pre">${esc(a.isi)}</p>`:''}<div class="acts"><a class="lnk" href="https://wa.me/?text=${encodeURIComponent(annText(a))}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><button class="lnk" data-ac="${esc(a.id)}">Salin teks</button>${canMeetTim(a.tim)?`<button class="lnk" data-ae="${esc(a.id)}">Ubah</button><button class="lnk red" data-ad="${esc(a.id)}">Hapus</button>`:''}</div></div></article>`;
  $('annList').innerHTML=(up.length?up.map(card).join(''):'<p class="empty">Belum ada pengumuman rapat yang akan datang.</p>')+(past.length?`<details class="past" id="pastBox" ${pastOpen?'open':''}><summary>Pengumuman lalu (${past.length})</summary>${past.map(card).join('')}</details>`:'');
 }
 
@@ -658,7 +662,7 @@ function renderTL(){const w=canMeet();$('tl').innerHTML=MT.map(([id,iso,t,s])=>{
 function absList(a){if(!a||!Object.keys(a).length)return'';const g=s=>Object.keys(a).filter(k=>a[k]===s);const H=g('H'),I=g('I'),A=g('A');
  return`<div class="absl">${H.length?`<div><b>Hadir (${H.length}):</b> ${esc(H.join(', '))}</div>`:''}${I.length?`<div><b>Izin (${I.length}):</b> ${esc(I.join(', '))}</div>`:''}${A.length?`<div><b>Alpa (${A.length}):</b> ${esc(A.join(', '))}</div>`:''}</div>`}
 function panGroups(){const g=PTIM.map(t=>[t,PAN.filter(p=>p.tim===t)]);const rest=PAN.filter(p=>!PTIM.includes(p.tim));if(rest.length)g.push(['Belum ada tim',rest]);return g.filter(x=>x[1].length)}
-function renderAbs(){const known=new Set(PAN.map(p=>p.nama));const groups=panGroups().map(([t,ps])=>[t,ps.map(p=>p.nama)]);const old=Object.keys(ABS).filter(n=>!known.has(n));if(old.length)groups.push(['Nama lain',old]);
+function renderAbs(){const known=new Set(PAN.map(p=>p.nama));const ft=$('notTim')?$('notTim').value:'',groups=panGroups().filter(([t])=>!ft||t===TN[ft]).map(([t,ps])=>[t,ps.map(p=>p.nama)]);const old=Object.keys(ABS).filter(n=>!known.has(n));if(old.length)groups.push(['Nama lain',old]);
  const btn=n=>`<button type="button" class="ab" data-n="${esc(n)}" data-s="${ABS[n]||''}">${esc(n)}${ABS[n]?`<i>${{H:'Hadir',I:'Izin',A:'Alpa'}[ABS[n]]}</i>`:''}</button>`;
  $('absGrid').innerHTML=groups.map(([t,ns])=>`<div class="abg"><div class="abh"><b>${esc(t)}</b><small>${ns.filter(n=>ABS[n]==='H').length}/${ns.length} hadir</small><button type="button" class="lnk" data-abt="${esc(t)}">Tandai semua hadir</button></div><div class="abl">${ns.map(btn).join('')}</div></div>`).join('')||'<span class="absn">Daftar panitia masih kosong.</span>';
  const v=Object.values(ABS),h=v.filter(x=>x==='H').length,i=v.filter(x=>x==='I').length,a=v.filter(x=>x==='A').length;
@@ -668,23 +672,24 @@ function renderAbs(){const known=new Set(PAN.map(p=>p.nama));const groups=panGro
 function renderPan(){const w=canMeet(),el=$('panGrid');if(!el)return;$('panTot').textContent=PAN.length+' orang';
  el.innerHTML=panGroups().map(([t,ps])=>`<div class="pg2"><h3>${esc(t==='Top Man'?"Top Man (Imarah)":t)} <small>${ps.length} orang</small></h3><ul>${ps.slice().sort((a,b)=>(a.jabatan==='Anggota'||!a.jabatan)-(b.jabatan==='Anggota'||!b.jabatan)).map(p=>`<li><span><b>${esc(p.nama)}</b>${p.jabatan&&p.jabatan!=='Anggota'?`<small>${esc(p.jabatan)}</small>`:''}</span>${w?`<span class="pa"><button type="button" class="lnk" data-pe="${esc(p.id)}" aria-label="Ubah ${esc(p.nama)}">Ubah</button><button type="button" class="lnk red" data-pd="${esc(p.id)}" aria-label="Hapus ${esc(p.nama)}">Hapus</button></span>`:''}</li>`).join('')}</ul></div>`).join('')||'<p class="sub">Daftar panitia masih kosong.</p>';
  $('panForm').hidden=!w}
-function renderRekap(){const meets=NOT.filter(n=>n.absensi&&Object.keys(n.absensi).length);
- $('rekBox').hidden=!meets.length;if(!meets.length)return;
- const names=[...new Set([...PAN.map(p=>p.nama),...meets.flatMap(n=>Object.keys(n.absensi))])];
+function renderRekap(){const sel=$('rekTim');if(!sel.options.length||sel.dataset.r!==String(ROLE&&ROLE.id)){sel.innerHTML=[['umum','Rapat umum'],...TEAMS.filter(t=>t[0]!=='bph').map(([k,n])=>[k,'Rapat divisi '+n]),['all','Semua rapat']].map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');sel.value=ROLE&&lv()==='divisi'?ROLE.team:'umum';sel.dataset.r=String(ROLE&&ROLE.id)}
+ const f=sel.value,all=NOT.filter(n=>n.absensi&&Object.keys(n.absensi).length),meets=all.filter(n=>f==='all'||(f==='umum'?!n.tim:n.tim===f));
+ $('rekBox').hidden=!all.length;if(!meets.length){$('rekSub').textContent='Belum ada rapat dengan absensi';$('rekTbl').innerHTML='';return}
+ const names=[...new Set([...PAN.filter(p=>f==='umum'||f==='all'||p.tim===TN[f]).map(p=>p.nama),...meets.flatMap(n=>Object.keys(n.absensi))])];
  const rows=names.map(nm=>{let H=0,I=0,A=0;for(const m of meets){const s=m.absensi[nm];if(s==='H')H++;else if(s==='I')I++;else if(s==='A')A++}return{nm,H,I,A,pct:Math.round(H/meets.length*100)}}).sort((a,b)=>b.pct-a.pct||a.nm.localeCompare(b.nm));
  $('rekSub').textContent=`Dari ${meets.length} rapat yang punya data absensi`;
  $('rekTbl').innerHTML=`<thead><tr><th>Nama</th><th class="n">Hadir</th><th class="n">Izin</th><th class="n">Alpa</th><th class="n">Kehadiran</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.nm)}</td><td class="n">${r.H}</td><td class="n">${r.I}</td><td class="n">${r.A}</td><td class="n">${r.pct}%</td></tr>`).join('')}</tbody>`}
 function notText(n){const isi=String(n.isi||'').replace(/\r/g,'');const a=n.absensi||{};const g=s=>Object.keys(a).filter(k=>a[k]===s);
- const L=['*NOTULENSI '+String(n.judul||'Rapat').toUpperCase()+'*',isD(n.tanggal)?fmtL(n.tanggal):'',''];
+ const L=['*NOTULENSI '+String(n.judul||'Rapat').toUpperCase()+'*',[isD(n.tanggal)?fmtL(n.tanggal):'',TIMRAPAT(n.tim)].filter(Boolean).join(' · '),''];
  if(!/^\s*KEHADIRAN/m.test(isi)){const H=g('H'),I=g('I'),A=g('A');
   if(H.length||I.length||A.length){L.push('*KEHADIRAN*');if(H.length)L.push('Hadir ('+H.length+'): '+H.join(', ')+'.');if(I.length)L.push('Izin ('+I.length+'): '+I.join(', ')+'.');if(A.length)L.push('Tidak hadir ('+A.length+'): '+A.join(', ')+'.');L.push('')}
   else if(n.hadir||n.izin){L.push('Kehadiran: '+(+n.hadir||0)+' hadir, '+(+n.izin||0)+' izin','')}}
  isi.split('\n').forEach(s=>{const t=s.trim();L.push(t&&((t.length>3&&t===t.toUpperCase()&&/[A-Z]/.test(t))||/^Tim \S+ [—–-] /.test(t))&&!/^[-*•\d]/.test(t)?'*'+t+'*':s.replace(/\s+$/,''))});
- L.push('','Sekretaris Panitia Ramadhan 1448 H HARISMA');return L.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+ L.push('',n.tim?'Tim '+(TN[n.tim]||n.tim)+' · Panitia Ramadhan 1448 H HARISMA':'Sekretaris Panitia Ramadhan 1448 H HARISMA');return L.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
 function renderNot(){
  const list=[...NOT].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal))),w=canMeet();
  const pv=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3).join(' · ');
- $('notList').innerHTML=list.map(n=>`<details class="not" data-id="${esc(n.id)}" ${NOPEN.has(n.id)?'open':''}><summary><b>${esc(n.judul||'Rapat')}</b><span>${esc(fmtL(n.tanggal))}${(n.hadir||n.izin)?` · ${+n.hadir||0} hadir, ${+n.izin||0} izin`:''}</span><span class="pv">${esc(pv(n.isi))}</span></summary>${absList(n.absensi)}<div class="pre">${esc(n.isi)}</div><div class="acts"><a class="lnk" href="https://wa.me/?text=${encodeURIComponent(notText(n))}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><button class="lnk" data-nc="${esc(n.id)}">Salin teks</button>${w?`<button class="lnk" data-ne="${esc(n.id)}">Ubah</button><button class="lnk red" data-nd="${esc(n.id)}">Hapus</button>`:''}</div></details>`).join('')||'<p style="color:#dfe8d6">Belum ada notulensi.</p>';
+ $('notList').innerHTML=list.map(n=>`<details class="not" data-id="${esc(n.id)}" ${NOPEN.has(n.id)?'open':''}><summary><b>${esc(n.judul||'Rapat')}</b>${n.tim?`<span class="rtim">${esc(TIMRAPAT(n.tim))}</span>`:''}<span>${esc(fmtL(n.tanggal))}${(n.hadir||n.izin)?` · ${+n.hadir||0} hadir, ${+n.izin||0} izin`:''}</span><span class="pv">${esc(pv(n.isi))}</span></summary>${absList(n.absensi)}<div class="pre">${esc(n.isi)}</div><div class="acts"><a class="lnk" href="https://wa.me/?text=${encodeURIComponent(notText(n))}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><button class="lnk" data-nc="${esc(n.id)}">Salin teks</button>${canMeetTim(n.tim)?`<button class="lnk" data-ne="${esc(n.id)}">Ubah</button><button class="lnk red" data-nd="${esc(n.id)}">Hapus</button>`:''}</div></details>`).join('')||'<p style="color:#dfe8d6">Belum ada notulensi.</p>';
 }
 
 function renderTop(){
@@ -797,16 +802,18 @@ $('notaUp').addEventListener('change',async()=>{const f=$('notaUp').files[0],id=
 $('printBtn').addEventListener('click',()=>{buildReport();window.print()});
 $('finTbl').addEventListener('click',e=>{const u=e.target.closest('[data-nu]');if(u){NOTA_FOR=u.dataset.nu;$('notaUp').click();return}const b=e.target.closest('[data-fd]');if(b&&confirm('Hapus transaksi ini?'))api({action:'delFin',id:b.dataset.fd})});
 const annClear=()=>{for(const i of['annId','annJudul','annTgl','annWaktu','annTempat','annIsi'])$(i).value=''};
-$('annF').addEventListener('submit',e=>{e.preventDefault();sub('annF','annBtn',{action:'saveAnn',id:$('annId').value,judul:$('annJudul').value.trim(),tanggal:$('annTgl').value,waktu:$('annWaktu').value.trim(),tempat:$('annTempat').value.trim(),isi:$('annIsi').value.trim()},annClear)});
+$('annF').addEventListener('submit',e=>{e.preventDefault();sub('annF','annBtn',{action:'saveAnn',id:$('annId').value,judul:$('annJudul').value.trim(),tim:$('annTim').value,tanggal:$('annTgl').value,waktu:$('annWaktu').value.trim(),tempat:$('annTempat').value.trim(),isi:$('annIsi').value.trim()},annClear)});
 $('annReset').addEventListener('click',annClear);
 $('annList').addEventListener('click',async e=>{const cp=e.target.closest('[data-ac]');if(cp){const a=ANN.find(x=>x.id===cp.dataset.ac);if(!a)return;try{await navigator.clipboard.writeText(annText(a));cp.textContent='Tersalin ✓';setTimeout(()=>cp.textContent='Salin teks',2000)}catch(_){setSync('Gagal menyalin, salin manual dari kartu')}return}
  const ed=e.target.closest('[data-ae]'),dl=e.target.closest('[data-ad]');
- if(ed){const a=ANN.find(x=>x.id===ed.dataset.ae);if(!a)return;$('annId').value=a.id;$('annJudul').value=a.judul;$('annTgl').value=isD(a.tanggal)?a.tanggal:'';$('annWaktu').value=a.waktu;$('annTempat').value=a.tempat;$('annIsi').value=a.isi;$('annBox').open=true;$('annBox').scrollIntoView({behavior:'smooth'})}
+ if(ed){const a=ANN.find(x=>x.id===ed.dataset.ae);if(!a)return;$('annId').value=a.id;$('annJudul').value=a.judul;$('annTgl').value=isD(a.tanggal)?a.tanggal:'';$('annWaktu').value=a.waktu;$('annTempat').value=a.tempat;$('annIsi').value=a.isi;$('annTim').value=a.tim||'';$('annBox').open=true;$('annBox').scrollIntoView({behavior:'smooth'})}
  if(dl&&confirm('Hapus pengumuman ini?'))api({action:'delAnn',id:dl.dataset.ad})});
 const notClear=()=>{for(const i of['notId','notJudul','notTgl','notHadir','notIzin','notIsi'])$(i).value='';ABS={};renderAbs()};
-$('notF').addEventListener('submit',e=>{e.preventDefault();sub('notF','notBtn',{action:'saveNot',id:$('notId').value,judul:$('notJudul').value.trim(),tanggal:$('notTgl').value,hadir:$('notHadir').value,izin:$('notIzin').value,isi:$('notIsi').value,absensi:ABS},notClear)});
+$('notF').addEventListener('submit',e=>{e.preventDefault();sub('notF','notBtn',{action:'saveNot',id:$('notId').value,tim:$('notTim').value,judul:$('notJudul').value.trim(),tanggal:$('notTgl').value,hadir:$('notHadir').value,izin:$('notIzin').value,isi:$('notIsi').value,absensi:ABS},notClear)});
 $('absGrid').addEventListener('click',e=>{const g=e.target.closest('[data-abt]');if(g){const t=g.dataset.abt;(t==='Nama lain'?[]:PAN.filter(p=>t==='Belum ada tim'?!PTIM.includes(p.tim):p.tim===t)).forEach(p=>ABS[p.nama]='H');renderAbs();return}const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n,nx={'':'H',H:'I',I:'A',A:''}[ABS[n]||''];if(nx)ABS[n]=nx;else delete ABS[n];renderAbs()});
-$('absAllH').addEventListener('click',()=>{PAN.forEach(p=>{ABS[p.nama]='H'});renderAbs()});
+$('absAllH').addEventListener('click',()=>{const ft=$('notTim').value;PAN.filter(p=>!ft||p.tim===TN[ft]).forEach(p=>{ABS[p.nama]='H'});renderAbs()});
+$('notTim').addEventListener('change',renderAbs);
+$('rekTim').addEventListener('change',renderRekap);
 $('absClear').addEventListener('click',()=>{ABS={};renderAbs()});
 function panReset(){PEDIT='';$('panNew').value='';$('panJab').value='';$('panAdd').textContent='Tambah';$('panCancel').hidden=true}
 $('panAdd').addEventListener('click',async()=>{const nama=$('panNew').value.trim();if(!nama)return;if(await api({action:'savePanitia',id:PEDIT,nama,tim:$('panTim').value,jabatan:$('panJab').value.trim()||'Anggota'}))panReset()});
@@ -822,7 +829,7 @@ $('donAddF').addEventListener('submit',e=>{e.preventDefault();const nama=$('daNa
  sub('donAddF','daBtn',{action:'addDonor',nama,jenis:$('daJenis').value,tim:$('daTim').value,keterangan:$('daKet').value.trim()},()=>{$('daNama').value='';$('daKet').value='';setSync('Donatur ditambahkan')})});
 $('notList').addEventListener('click',async e=>{const cp=e.target.closest('[data-nc]');if(cp){const n=NOT.find(x=>x.id===cp.dataset.nc);if(!n)return;try{await navigator.clipboard.writeText(notText(n));cp.textContent='Tersalin ✓';setTimeout(()=>cp.textContent='Salin teks',2000)}catch(_){setSync('Gagal menyalin, salin manual dari notulensi')}return}
  const ed=e.target.closest('[data-ne]'),dl=e.target.closest('[data-nd]');
- if(ed){const n=NOT.find(x=>x.id===ed.dataset.ne);if(!n)return;$('notId').value=n.id;$('notJudul').value=n.judul;$('notTgl').value=isD(n.tanggal)?n.tanggal:'';$('notHadir').value=n.hadir||'';$('notIzin').value=n.izin||'';$('notIsi').value=n.isi;ABS={...(n.absensi||{})};renderAbs();$('notBox').open=true;$('notBox').scrollIntoView({behavior:'smooth'})}
+ if(ed){const n=NOT.find(x=>x.id===ed.dataset.ne);if(!n)return;$('notId').value=n.id;$('notJudul').value=n.judul;$('notTgl').value=isD(n.tanggal)?n.tanggal:'';$('notHadir').value=n.hadir||'';$('notIzin').value=n.izin||'';$('notIsi').value=n.isi;$('notTim').value=n.tim||'';ABS={...(n.absensi||{})};renderAbs();$('notBox').open=true;$('notBox').scrollIntoView({behavior:'smooth'})}
  if(dl&&confirm('Hapus notulensi ini?'))api({action:'delNot',id:dl.dataset.nd})});
 
 if(API_URL){setSync('Memuat…');load();setInterval(()=>{if(!document.hidden)load()},30000)}else setSync('Belum terhubung ke Google Sheets');
