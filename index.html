@@ -377,7 +377,7 @@ td select:disabled,td input:disabled{opacity:.65}
    <label>Hadir / izin<span style="display:flex;gap:8px"><input id="notHadir" type="number" min="0" placeholder="Hadir"><input id="notIzin" type="number" min="0" placeholder="Izin"></span></label>
    <div class="full absw"><div class="absh"><b>Absensi</b> <span id="absCount"></span><span class="sp"></span><button type="button" class="lnk" id="absAllH">Semua hadir</button><button type="button" class="lnk" id="absClear">Kosongkan</button></div>
     <p class="absn">Klik nama untuk mengganti status: hadir → izin → alpa → kosong. Jumlah hadir/izin terisi otomatis.</p><div id="absGrid" class="absg"></div>
-    <details class="pane"><summary>Kelola daftar panitia</summary><div id="panEd" class="pane-l"></div><div class="pane-a"><input id="panNew" maxlength="60" placeholder="Nama panitia baru"><button type="button" class="btn" id="panAdd">Tambah</button></div></details></div>
+    <p class="absn">Nama diambil dari susunan panitia. Untuk menambah atau mengubah nama, buka menu Sekretaris → Susunan panitia.</p></div>
    <label class="full">Isi notulensi<textarea id="notIsi" style="min-height:260px" maxlength="20000" required placeholder="Tulis per poin; baris baru tetap tersimpan."></textarea></label>
    <div class="full"><button class="btn" id="notBtn">Simpan notulensi</button> <button type="button" class="lnk" id="notReset">Kosongkan</button></div>
   </form></details>
@@ -404,6 +404,17 @@ td select:disabled,td input:disabled{opacity:.65}
 @media(max-width:600px){#dt tr{grid-template-columns:1fr 1fr;column-gap:10px;row-gap:2px}#dt td{padding-inline-start:0!important}#dt td::before{float:none;display:block;width:auto;margin:0 0 1px}#dt td:nth-child(1),#dt td:nth-child(6),#dt td:nth-child(7){grid-column:1/-1}#dt td:nth-child(1)::before,#dt td:nth-child(2)::before,#dt td:nth-child(3)::before,#dt td:nth-child(7)::before{display:none}#dt td:nth-child(2),#dt td:nth-child(3){font-size:12px;color:var(--mut);margin-top:-2px}#dt td:nth-child(2),#dt td:nth-child(4){grid-column:1}#dt td:nth-child(3),#dt td:nth-child(5){grid-column:2}#dt td:nth-child(6)::before{display:none}#dt .fu{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}}
 footer{padding:24px 0;font-size:13px;color:var(--mut)}
 </style>
+<section id="panitia"><div class="w">
+ <h2>Susunan panitia</h2>
+ <p class="sub">Struktur kepanitiaan Ramadhan 1448 H (<span id="panTot"></span>). Nama-nama ini dipakai untuk absensi rapat, presensi panitia di kegiatan, piket takjil, dan pilihan nama petugas.</p>
+ <div class="box" id="panForm" hidden><b style="display:block;margin-bottom:8px">Tambah atau ubah panitia</b><div class="pf"><input id="panNew" maxlength="60" placeholder="Nama panitia" aria-label="Nama panitia"><select id="panTim" aria-label="Tim"><option>Top Man</option><option>Fikrah</option><option>Atha</option><option>Qudwah</option><option>Widad</option><option>Khidmah</option></select><input id="panJab" maxlength="60" placeholder="Jabatan (mis. Anggota, PJ, Sekretaris 2)" aria-label="Jabatan"><button type="button" class="btn" id="panAdd">Tambah</button><button type="button" class="btn ghost" id="panCancel" hidden>Batal</button></div></div>
+ <div class="pgrid" id="panGrid"></div>
+</div></section>
+<style>
+#absGrid{display:block}.abg{margin:4px 0 14px}.abh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:6px}.abh b{color:var(--gold);font-size:14px}.abh small{color:#cfdcc8;font-size:12px}.abh .lnk{font-size:13px}.abl{display:flex;flex-wrap:wrap;gap:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.pg2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.pg2 h3{font-size:16px;margin:0 0 8px}.pg2 h3 small{font-weight:500;color:var(--mut);font-size:12.5px}.pg2 ul{list-style:none;margin:0;padding:0}.pg2 li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.pg2 li:first-child{border-top:0}.pg2 li small{display:block;color:var(--mut);font-size:12px}.pg2 .pa{display:flex;gap:8px;flex:none}.pg2 .lnk{font-size:13px}
+.pf{display:grid;grid-template-columns:2fr 1fr 2fr auto auto;gap:8px}.pf input,.pf select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;min-height:44px;font:inherit;font-size:14px}@media(max-width:760px){.pf{grid-template-columns:1fr 1fr}.pf input{grid-column:span 2}}
+</style>
 <section id="jadwal"><div class="w">
  <h2>Jadwal petugas</h2>
  <p class="sub">Jadwal harian ada di halaman Kegiatan &amp; surat. Jadwal imam Subuh menyusul.</p>
@@ -423,7 +434,7 @@ footer{padding:24px 0;font-size:13px;color:var(--mut)}
 const API_URL='https://script.google.com/macros/s/AKfycbxeqYMfZsCUEjSbzud-djHJN5ak6_4O7AarOjqWEfzIA4ssvJDckYg3YtmDuDaUMpg/exec';
 // ====================================================
 const TARGET=new Date('2027-02-08T00:00:00+07:00');
-const TEAMS=[['fikrah','Fikrah'],['atha','Atha'],['qudwah','Qudwah'],['widad','Widad'],['khidmah','Khidmah'],['bph','BPH']];
+const TEAMS=[['fikrah','Fikrah'],['atha','Atha'],['qudwah','Qudwah'],['widad','Widad'],['khidmah','Khidmah'],['bph','Top Man']];
 const TN=Object.fromEntries(TEAMS);
 // [id, nama, tim, tanggal tampil, tanggal ISO (mulai), anggaran, info, [[tugas, selesai?]]]
 const P=[
@@ -437,6 +448,7 @@ const P=[
 ['bukber','Buka Bersama & Kajian','widad','28 Feb 2027','2027-02-28',12500000,'Buka bersama jamaah Masjid Al-Muslimin (500 porsi), dirancang bersama tim Qudwah.',[['Konsep bersama tim Qudwah',0],['Rundown',0],['Vendor makanan 500 porsi',0]]],
 ['kreatif','Kreatif','khidmah','Sepanjang program','2026-12-01',254000,'Kelola Instagram dan TikTok, konten edukasi Islami, dan dokumentasi seluruh kegiatan.',[['Jobdesk tiap anggota',1],['Pengelolaan Instagram berjalan',1],['Konten edukasi Islami diproduksi',0],['Talent dari panitia untuk konten',0],['Dokumentasi tiap kegiatan',0]]],
 ['logistik','Logistik','khidmah','Deadline akhir Jan 2027','2027-01-31',0,'Spreadsheet kebutuhan logistik diisi oleh tiap tim.',[['Pembagian tugas penyediaan logistik',1],['Link spreadsheet kebutuhan dibagikan',1],['Fikrah mengisi list logistik',0],['Atha mengisi list logistik',0],['Qudwah mengisi list logistik',0],['Widad mengisi list logistik',0]]],
+['imarah','Koordinasi & Pendanaan','bph','Sepanjang program','2027-01-10',0,'Tugas Top Man (Imarah): proposal, pendanaan, surat, koordinasi DKM, rapat umum, pemantauan tiap tim, dan LPJ.',[['Rancangan RAB tiap tim terkumpul',1],['Proposal final disusun',1],['Proposal dicetak',1],['Surat pengantar proposal dibuat',1],['Donatur dibagi ke tiap tim',1],['Surat pengantar takjil untuk RT dibuat',1],['Semua proposal sampai ke donatur (deadline 10 Jan)',0],['Koordinasi konsep, izin, dan jadwal dengan DKM',0],['Rapat umum follow up progres (27 Des)',0],['Pantau progres dan anggaran tiap tim',0],['Rekap dana masuk sebelum Ramadhan',0],['LPJ disusun setelah Ramadhan',0]]],
 ['tarling','Takbir Keliling','bph','9 Mar 2027 (jika sesuai)','2027-03-09',0,'Pelaksanaan menyesuaikan penetapan 1 Syawal.',[['Kepastian pelaksanaan',0],['Rute dan perizinan',0]]]
 ];
 const EV=[['Kajian','7 Feb','2027-02-07'],['Lomba','12–14 Feb','2027-02-12'],['MABIT','20–21 Feb','2027-02-20'],['Bukber & Kajian','28 Feb','2027-02-28'],['Berbagi','7 Mar','2027-03-07'],['Tarling','9 Mar','2027-03-09'],['Idul Fitri','9/10 Mar','2027-03-09']];
@@ -444,11 +456,11 @@ const MT=[['m1','2026-11-21','Rancangan RAB tiap tim','Pukul 12.00'],['m2','2026
 
 const ST=['Belum dihubungi','Proposal diserahkan','Menunggu jawaban','Diterima','Ditolak'];
 const DANA_AWAL=5000000;
-const KEG=[...P.map(p=>[p[0],p[1]]),['umum','Umum / lain-lain']];
+const KEG=[...P.filter(p=>p[0]!=='imarah').map(p=>[p[0],p[1]]),['umum','Umum / lain-lain']];
 const KN=Object.fromEntries(KEG),RAB=Object.fromEntries(P.map(p=>[p[0],p[5]])),PT=Object.fromEntries(P.map(p=>[p[0],p[2]]));
 const JENIS={anggaran:'Tambahan anggaran',pengeluaran:'Pengeluaran',pemasukan:'Pemasukan lain',tpoc:'TPOC'};
 const TIM_LABELS=['Top Man (Imarah)','Fikrah','Atha','Qudwah','Widad','Khidmah'];
-const TEAM_OF_LABEL={Fikrah:'fikrah',Atha:'atha',Qudwah:'qudwah',Widad:'widad',Khidmah:'khidmah'};
+const TEAM_OF_LABEL={'Top Man (Imarah)':'bph',Fikrah:'fikrah',Atha:'atha',Qudwah:'qudwah',Widad:'widad',Khidmah:'khidmah'};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -468,7 +480,9 @@ let S={},TASKS=[],DONORS=[],FIN=[],ANN=[],NOT=[],SUM=null,ROLE=null,team='all',d
 let KEY='';try{KEY=localStorage.getItem('harisma_kode')||''}catch(e){}
 const val=(k,d)=>S[k]!==undefined?S[k]:d;
 const lv=()=>ROLE?ROLE.lv:'';
-const canTask=p=>lv()==='pimpinan'||lv()==='sekretaris'||(lv()==='divisi'&&PT[p]===ROLE.team);
+const canTask=p=>lv()==='pimpinan'||lv()==='sekretaris'||(lv()==='bendahara'&&PT[p]==='bph')||(lv()==='divisi'&&PT[p]===ROLE.team);
+const myTeam=()=>!ROLE?'':lv()==='divisi'?ROLE.team:'bph';
+const PTIM=['Top Man','Fikrah','Atha','Qudwah','Widad','Khidmah'];let PEDIT='';
 const canMeet=()=>lv()==='pimpinan'||lv()==='sekretaris';
 const canFin=()=>lv()==='bendahara';
 const canDonor=d=>!!ROLE&&(lv()!=='divisi'||TEAM_OF_LABEL[d.tim]===ROLE.team);
@@ -531,7 +545,7 @@ function renderAttn(){const list=[];for(const p of P)for(const i of progOf(p).it
  $('attn').innerHTML=list.length?`<h3>Perlu perhatian (${list.length})</h3><ul>${list.map(x=>`<li><span class="${x.c}">${esc(dueTxt(x.m,false))}</span> · ${esc(x.i.t)} <span style="color:var(--mut)">(${esc(x.p[1])}${x.m.pj?', PJ '+esc(x.m.pj):''})</span></li>`).join('')}</ul>`:''}
 function badge(p){return p===0?['b0','Belum dikonsep']:p<50?['b1','Perancangan']:p<100?['b2','Persiapan']:['b3','Siap']}
 function renderSteps(){$('evSteps').innerHTML=EV.map(([n,d,iso])=>{const L=dleft(iso);return`<div class="st ${L<0?'done':L<=14?'now':''}"><b>${n}</b><small>${d}</small><em>${L<0?'Selesai':L===0?'Hari ini':L+' hari lagi'}</em></div>`}).join('')}
-function renderFilters(){$('teamF').innerHTML=[['all','Semua tim'],...TEAMS].map(([k,n])=>`<button class="chip" data-t="${k}" aria-pressed="${team===k}">${n}${ROLE&&ROLE.team===k?' (timmu)':''}</button>`).join('')}
+function renderFilters(){$('teamF').innerHTML=[['all','Semua tim'],...TEAMS].map(([k,n])=>`<button class="chip" data-t="${k}" aria-pressed="${team===k}">${n}${ROLE&&myTeam()===k?' (timmu)':''}</button>`).join('')}
 function renderProgs(){
  $('progs').innerHTML=P.filter(p=>team==='all'||p[2]===team).map(p=>{const g=progOf(p),[bc,bl]=badge(g.pct),w=canTask(p[0]);
  return`<article class="pc"><div class="meta"><span class="badge ${bc}">${bl}</span><span>Tim ${TN[p[2]]}</span><span>${p[3]}</span>${p[5]?`<span>Anggaran ${rp(p[5])}</span>`:''}</div>
@@ -643,13 +657,17 @@ function renderTL(){const w=canMeet();$('tl').innerHTML=MT.map(([id,iso,t,s])=>{
  return`<div class="tr ${ok?'ok':''} ${late?'late':''}"><div class="d">${fmtD(iso)}</div><div class="dot"><input type="checkbox" data-m="${id}" ${ok?'checked':''} ${w?'':'disabled'} aria-label="${esc(t)} selesai"></div><div class="c"><b>${t}</b><small>${s?s+' · ':''}${L<0?(ok?'Terlaksana':'Lewat tanggal'):L===0?'Hari ini':L+' hari lagi'}</small></div></div>`}).join('')}
 function absList(a){if(!a||!Object.keys(a).length)return'';const g=s=>Object.keys(a).filter(k=>a[k]===s);const H=g('H'),I=g('I'),A=g('A');
  return`<div class="absl">${H.length?`<div><b>Hadir (${H.length}):</b> ${esc(H.join(', '))}</div>`:''}${I.length?`<div><b>Izin (${I.length}):</b> ${esc(I.join(', '))}</div>`:''}${A.length?`<div><b>Alpa (${A.length}):</b> ${esc(A.join(', '))}</div>`:''}</div>`}
-function renderAbs(){const names=[...new Set([...PAN.map(p=>p.nama),...Object.keys(ABS)])];
- $('absGrid').innerHTML=names.map(n=>`<button type="button" class="ab" data-n="${esc(n)}" data-s="${ABS[n]||''}">${esc(n)}${ABS[n]?`<i>${{H:'Hadir',I:'Izin',A:'Alpa'}[ABS[n]]}</i>`:''}</button>`).join('')||'<span class="absn">Daftar panitia masih kosong.</span>';
+function panGroups(){const g=PTIM.map(t=>[t,PAN.filter(p=>p.tim===t)]);const rest=PAN.filter(p=>!PTIM.includes(p.tim));if(rest.length)g.push(['Belum ada tim',rest]);return g.filter(x=>x[1].length)}
+function renderAbs(){const known=new Set(PAN.map(p=>p.nama));const groups=panGroups().map(([t,ps])=>[t,ps.map(p=>p.nama)]);const old=Object.keys(ABS).filter(n=>!known.has(n));if(old.length)groups.push(['Nama lain',old]);
+ const btn=n=>`<button type="button" class="ab" data-n="${esc(n)}" data-s="${ABS[n]||''}">${esc(n)}${ABS[n]?`<i>${{H:'Hadir',I:'Izin',A:'Alpa'}[ABS[n]]}</i>`:''}</button>`;
+ $('absGrid').innerHTML=groups.map(([t,ns])=>`<div class="abg"><div class="abh"><b>${esc(t)}</b><small>${ns.filter(n=>ABS[n]==='H').length}/${ns.length} hadir</small><button type="button" class="lnk" data-abt="${esc(t)}">Tandai semua hadir</button></div><div class="abl">${ns.map(btn).join('')}</div></div>`).join('')||'<span class="absn">Daftar panitia masih kosong.</span>';
  const v=Object.values(ABS),h=v.filter(x=>x==='H').length,i=v.filter(x=>x==='I').length,a=v.filter(x=>x==='A').length;
  $('absCount').textContent=v.length?`${h} hadir · ${i} izin · ${a} alpa`:'';
  if(v.length){$('notHadir').value=h;$('notIzin').value=i}
- $('panEd').innerHTML=PAN.map(p=>`<span>${esc(p.nama)}<button type="button" data-pd="${esc(p.id)}" aria-label="Hapus ${esc(p.nama)} dari daftar">✕</button></span>`).join('');
- $('panList').innerHTML=PAN.map(p=>`<option value="${esc(p.nama)}">`).join('')}
+ $('panList').innerHTML=PAN.map(p=>`<option value="${esc(p.nama)}">`).join('');renderPan()}
+function renderPan(){const w=canMeet(),el=$('panGrid');if(!el)return;$('panTot').textContent=PAN.length+' orang';
+ el.innerHTML=panGroups().map(([t,ps])=>`<div class="pg2"><h3>${esc(t==='Top Man'?"Top Man (Imarah)":t)} <small>${ps.length} orang</small></h3><ul>${ps.slice().sort((a,b)=>(a.jabatan==='Anggota'||!a.jabatan)-(b.jabatan==='Anggota'||!b.jabatan)).map(p=>`<li><span><b>${esc(p.nama)}</b>${p.jabatan&&p.jabatan!=='Anggota'?`<small>${esc(p.jabatan)}</small>`:''}</span>${w?`<span class="pa"><button type="button" class="lnk" data-pe="${esc(p.id)}" aria-label="Ubah ${esc(p.nama)}">Ubah</button><button type="button" class="lnk red" data-pd="${esc(p.id)}" aria-label="Hapus ${esc(p.nama)}">Hapus</button></span>`:''}</li>`).join('')}</ul></div>`).join('')||'<p class="sub">Daftar panitia masih kosong.</p>';
+ $('panForm').hidden=!w}
 function renderRekap(){const meets=NOT.filter(n=>n.absensi&&Object.keys(n.absensi).length);
  $('rekBox').hidden=!meets.length;if(!meets.length)return;
  const names=[...new Set([...PAN.map(p=>p.nama),...meets.flatMap(n=>Object.keys(n.absensi))])];
@@ -670,23 +688,26 @@ function renderTop(){
 function editing(){const a=document.activeElement;return a&&a.matches&&a.matches('#progs input:not([type=checkbox]),#dt select,#dt input:not([type=checkbox]),#dt textarea')}
 let TGL=[];
 function renderTugas(){const el=$('tugas');if(!el)return;if(!ROLE){el.hidden=true;dispatchEvent(new CustomEvent('tugas',{detail:0}));return}
- const l=lv(),tm=ROLE.team,all=l==='pimpinan'||l==='sekretaris',L=[];
- if(l!=='bendahara'){let open=0;const dl=[];for(const p of P){if(!(all||PT[p[0]]===tm))continue;for(const i of progOf(p).items){if(i.d)continue;open++;const m=metaOf(i.id),c=dueCls(m,false);if(c)dl.push({p,i,m,c})}}
+ const l=lv(),top=l!=='divisi',tm=myTeam(),all=l==='pimpinan'||l==='sekretaris',L=[],tn=top?'Top Man':'timmu';
+ {let open=0;const dl=[];for(const p of P){if(PT[p[0]]!==tm)continue;for(const i of progOf(p).items){if(i.d)continue;open++;const m=metaOf(i.id),c=dueCls(m,false);if(c)dl.push({p,i,m,c})}}
   dl.sort((a,b)=>String(a.m.due).localeCompare(String(b.m.due)));
-  dl.slice(0,5).forEach(x=>L.push({ic:x.c==='late'?'⏰':'📌',h:`<span class="${x.c==='late'?'late':''}">${esc(dueTxt(x.m,false))}</span> · ${esc(x.i.t)} <span class="ok">(${esc(x.p[1])})</span>`,go:'kegiatan',tm:all?'all':tm}));
-  if(open)L.push({ic:'📋',h:`${open} tugas ${all?'semua tim':'timmu'} belum dicentang`,go:'kegiatan',tm:all?'all':tm})}
+  dl.slice(0,5).forEach(x=>L.push({ic:x.c==='late'?'⏰':'📌',h:`<span class="${x.c==='late'?'late':''}">${esc(dueTxt(x.m,false))}</span> · ${esc(x.i.t)} <span class="ok">(${esc(x.p[1])})</span>`,go:'kegiatan',tm}));
+  if(open)L.push({ic:'📋',h:`${open} tugas ${tn} belum dicentang`,go:'kegiatan',tm})}
  const lab=Object.keys(TEAM_OF_LABEL).find(k=>TEAM_OF_LABEL[k]===tm);
- const dn=DONORS.filter(d=>all||l==='bendahara'||TEAM_OF_LABEL[d.tim]===tm);
- if(l==='bendahara'){const pl=dn.filter(d=>d.status!=='Diterima'&&d.status!=='Ditolak'&&+d.nominal>0).length;if(pl)L.push({ic:'💵',h:`${pl} donatur sudah berkomitmen, catat saat dana diterima`,go:'donatur'});
+ const dn=DONORS.filter(d=>TEAM_OF_LABEL[d.tim]===tm);
+ {const fu=dn.filter(needFU).length,nb=dn.filter(d=>(d.status||ST[0])===ST[0]).length;
+  if(fu)L.push({ic:'🔔',h:`${fu} donatur ${tn} perlu follow-up`,go:'donatur',dt:lab||'all'});
+  if(nb)L.push({ic:'🤝',h:`${nb} donatur ${tn} belum dihubungi`,go:'donatur',dt:lab||'all'})}
+ if(l==='bendahara'){const pl=DONORS.filter(d=>d.status!=='Diterima'&&d.status!=='Ditolak'&&+d.nominal>0).length;if(pl)L.push({ic:'💵',h:`${pl} donatur sudah berkomitmen, catat saat dana diterima`,go:'donatur'});
   const nn=FIN.filter(f=>f.jenis==='pengeluaran'&&!f.nota).length;if(nn)L.push({ic:'🧾',h:`${nn} pengeluaran belum ada foto nota`,go:'keuangan'});
   const tp=FIN.filter(f=>f.jenis==='tpoc').map(f=>f.tanggal).filter(isD).sort().pop(),ds=tp?daysSince(tp):null;if(ds===null||ds>7)L.push({ic:'🪙',h:tp?`Setoran TPOC terakhir ${ds} hari lalu`:'Belum ada setoran TPOC tercatat',go:'tpoc'})}
- else{const fu=dn.filter(needFU).length,nb=dn.filter(d=>(d.status||ST[0])===ST[0]).length;
-  if(fu)L.push({ic:'🔔',h:`${fu} donatur perlu follow-up`,go:'donatur',dt:'__fu'});
-  if(nb)L.push({ic:'🤝',h:`${nb} donatur ${all?'':'timmu '}belum dihubungi`,go:'donatur',dt:all||!lab?'all':lab})}
+ if(all){let late=0;for(const p of P){if(PT[p[0]]==='bph')continue;for(const i of progOf(p).items)if(!i.d&&dueCls(metaOf(i.id),false)==='late')late++}
+  if(late)L.push({ic:'👀',h:`Pantau: ${late} tugas tim lain lewat tenggat`,go:'kegiatan',tm:'all'});
+  const nbA=DONORS.filter(d=>TEAM_OF_LABEL[d.tim]!=='bph'&&(d.status||ST[0])===ST[0]).length;if(nbA)L.push({ic:'👀',h:`Pantau: ${nbA} donatur tim lain belum dihubungi`,go:'donatur',dt:'all'})}
  if(all){const nx=MT.find(([id,iso])=>dleft(iso)>=0&&dleft(iso)<=7&&!val(id,false));if(nx&&!ANN.some(a=>a.tanggal===nx[1]))L.push({ic:'📢',h:`${esc(nx[2])} ${esc(fmtD(nx[1]))}: pengumuman rapat belum dibuat`,go:'pengumuman'});
   const pr=MT.filter(m=>/rapat/i.test(m[2])&&dleft(m[1])<0&&dleft(m[1])>=-7).pop();if(pr&&!NOT.some(n=>n.tanggal===pr[1]))L.push({ic:'📝',h:`Notulensi ${esc(pr[2])} ${esc(fmtD(pr[1]))} belum ditulis`,go:'notulen'})}
  TGL=L;el.hidden=false;
- $('tgBox').innerHTML=`<h3>✅ Tugas saya <small>· ${esc(ROLE.label||ROLE.id||'')}</small></h3><p class="ok" style="margin:-4px 0 6px;font-size:13px">Keuangan, donatur, dan rapat</p>${L.length?`<ul>${L.map((x,i)=>`<li><button type="button" data-tg="${i}"><i aria-hidden="true">${x.ic}</i><span>${x.h}</span></button></li>`).join('')}</ul>`:'<p class="ok" style="margin:0 0 6px">Tidak ada yang mendesak di keuangan, donatur, dan rapat.</p>'}`;
+ $('tgBox').innerHTML=`<h3>✅ Tugas saya <small>· ${esc(ROLE.label||ROLE.id||'')}</small></h3><p class="ok" style="margin:-4px 0 6px;font-size:13px">Checklist, donatur, keuangan, dan rapat</p>${L.length?`<ul>${L.map((x,i)=>`<li><button type="button" data-tg="${i}"><i aria-hidden="true">${x.ic}</i><span>${x.h}</span></button></li>`).join('')}</ul>`:'<p class="ok" style="margin:0 0 6px">Tidak ada yang mendesak di checklist, donatur, keuangan, dan rapat.</p>'}`;
  dispatchEvent(new CustomEvent('tugas',{detail:L.length}))}
 $('tgBox').addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;const x=TGL[+b.dataset.tg];if(!x)return;
  if(x.tm){team=x.tm;renderFilters();renderProgs()}if(x.dt){dteam=x.dt;renderDonF();renderDonors()}
@@ -777,12 +798,14 @@ $('annList').addEventListener('click',async e=>{const cp=e.target.closest('[data
  if(dl&&confirm('Hapus pengumuman ini?'))api({action:'delAnn',id:dl.dataset.ad})});
 const notClear=()=>{for(const i of['notId','notJudul','notTgl','notHadir','notIzin','notIsi'])$(i).value='';ABS={};renderAbs()};
 $('notF').addEventListener('submit',e=>{e.preventDefault();sub('notF','notBtn',{action:'saveNot',id:$('notId').value,judul:$('notJudul').value.trim(),tanggal:$('notTgl').value,hadir:$('notHadir').value,izin:$('notIzin').value,isi:$('notIsi').value,absensi:ABS},notClear)});
-$('absGrid').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n,nx={'':'H',H:'I',I:'A',A:''}[ABS[n]||''];if(nx)ABS[n]=nx;else delete ABS[n];renderAbs()});
+$('absGrid').addEventListener('click',e=>{const g=e.target.closest('[data-abt]');if(g){const t=g.dataset.abt;(t==='Nama lain'?[]:PAN.filter(p=>t==='Belum ada tim'?!PTIM.includes(p.tim):p.tim===t)).forEach(p=>ABS[p.nama]='H');renderAbs();return}const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n,nx={'':'H',H:'I',I:'A',A:''}[ABS[n]||''];if(nx)ABS[n]=nx;else delete ABS[n];renderAbs()});
 $('absAllH').addEventListener('click',()=>{PAN.forEach(p=>{ABS[p.nama]='H'});renderAbs()});
 $('absClear').addEventListener('click',()=>{ABS={};renderAbs()});
-$('panAdd').addEventListener('click',async()=>{const nama=$('panNew').value.trim();if(!nama)return;if(await api({action:'savePanitia',nama}))$('panNew').value=''});
+function panReset(){PEDIT='';$('panNew').value='';$('panJab').value='';$('panAdd').textContent='Tambah';$('panCancel').hidden=true}
+$('panAdd').addEventListener('click',async()=>{const nama=$('panNew').value.trim();if(!nama)return;if(await api({action:'savePanitia',id:PEDIT,nama,tim:$('panTim').value,jabatan:$('panJab').value.trim()||'Anggota'}))panReset()});
+$('panCancel').addEventListener('click',panReset);
 $('panNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('panAdd').click()}});
-$('panEd').addEventListener('click',e=>{const b=e.target.closest('[data-pd]');if(!b)return;const p=PAN.find(x=>x.id===b.dataset.pd);if(p&&confirm('Hapus '+p.nama+' dari daftar panitia?'))api({action:'delPanitia',id:p.id})});
+$('panGrid').addEventListener('click',e=>{const ed=e.target.closest('[data-pe]');if(ed){const p=PAN.find(x=>x.id===ed.dataset.pe);if(!p)return;PEDIT=p.id;$('panNew').value=p.nama;$('panTim').value=PTIM.includes(p.tim)?p.tim:'Fikrah';$('panJab').value=p.jabatan||'';$('panAdd').textContent='Simpan';$('panCancel').hidden=false;$('panNew').focus();return}const b=e.target.closest('[data-pd]');if(!b)return;const p=PAN.find(x=>x.id===b.dataset.pd);if(p&&confirm('Hapus '+p.nama+' dari daftar panitia?'))api({action:'delPanitia',id:p.id})});
 $('notReset').addEventListener('click',notClear);
 $('notList').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.not'))return;d.open?NOPEN.add(d.dataset.id):NOPEN.delete(d.dataset.id)},true);
 $('notOpenAll').addEventListener('click',()=>{NOT.forEach(n=>NOPEN.add(n.id));renderNot()});

@@ -14,7 +14,7 @@
   const M = [
     ['beranda', '🏠', 'Beranda', [['beranda', 'i', 'Ringkasan']]],
     ['keuangan', '💰', 'Keuangan', [['keuangan', 'i', '💵 Pemasukan & pengeluaran'], ['tpoc', 'i', '🪙 TPOC'], ['donatur', 'i', '🤝 Donatur']]],
-    ['sekretaris', '✉️', 'Sekretaris', [['pengumuman', 'i', '📢 Pengumuman rapat'], ['rapat', 'i', '🗓️ Timeline rapat'], ['notulen', 'i', '📝 Notulensi'], ['surat', 'k', '✉️ Surat'], ['lpj', 'k', '📘 LPJ']]],
+    ['sekretaris', '✉️', 'Sekretaris', [['pengumuman', 'i', '📢 Pengumuman rapat'], ['rapat', 'i', '🗓️ Timeline rapat'], ['notulen', 'i', '📝 Notulensi'], ['panitia', 'i', '👥 Susunan panitia'], ['surat', 'k', '✉️ Surat'], ['lpj', 'k', '📘 LPJ']]],
     ['kegiatan', '📋', 'Kegiatan', [['kegiatan', 'i', '✅ Checklist progres'], ['pelaksanaan', 'k', '🕒 Pelaksanaan kegiatan'], ['jadwal', 'i', '👥 Jadwal petugas']]],
     ['tugas', '✅', 'Tugas saya', [['tugas', 'i', 'Tugas saya']]]
   ];
@@ -26,7 +26,7 @@
   const st = document.createElement('style');
   st.textContent = 'nav .pg{display:none!important}nav .subnav .w>*:not(.mm){display:none!important}nav .mm{display:flex;gap:4px;flex-wrap:wrap}nav .mm a{position:relative;color:#cfdcc8;text-decoration:none;padding:8px 14px;border-radius:10px;font:600 14px Poppins,sans-serif}nav .mm a:hover{color:#fff}nav .mm a[aria-current=page]{background:#ffffff1a;color:#d4a537}nav .mm .bb{margin-left:6px;display:inline-block;min-width:18px;height:18px;border-radius:9px;background:#d4a537;color:#123220;font:700 11px/18px Poppins,sans-serif;text-align:center;padding:0 4px}'
     + '#vtabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:20px}#vtabs[hidden]{display:none}#vtabs a{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 15px;min-height:40px;text-decoration:none;font:600 14px Poppins,sans-serif}#vtabs a:hover{border-color:var(--gold)}#vtabs a[aria-current=page]{background:var(--g);border-color:var(--g);color:#fff}'
-    + '.vh{display:none!important}body.app section .sh{pointer-events:none}body.app section .sh .cv{display:none}body.app .sall{display:none!important}#pelaksanaan #tugas{display:none!important}body.app section{min-height:50vh;padding-top:24px}body.app section{background:none!important}'
+    + '.vh{display:none!important}body.app section .sh{pointer-events:none}body.app section .sh .cv{display:none}body.app .sall{display:none!important}#pelaksanaan #tugas{display:none!important}body.app section{min-height:50vh;padding-top:24px}body.app section:not(#notulen){background:none!important}'
     + '.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.tile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink);text-decoration:none}.tile:hover{border-color:var(--gold)}.tile i{font-style:normal;font-size:24px;grid-row:span 2;line-height:1.2}.tile b{font-size:16px}.tile span{font-size:13.5px;color:var(--mut);line-height:1.45}#beranda h2{font-size:clamp(20px,2.6vw,26px);margin:0 0 12px}'
     + '#tgOut p{margin:0 0 10px}#tgK{margin-top:14px}'
     + '#pwaBtn{flex:none;border:1px solid var(--gold);background:none;color:var(--gold);border-radius:99px;padding:5px 12px;font:600 13px Poppins,sans-serif;cursor:pointer;min-height:34px}#pwaBtn:hover{background:var(--gold);color:#1d2a20}#pwaTip{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:#fff;color:#1d2a20;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px #0006;width:min(420px,92vw);font:14px/1.5 Poppins,sans-serif}#pwaTip b{display:block;margin-bottom:4px}#pwaTip button{margin-top:10px;border:0;background:#123220;color:#fff;border-radius:99px;padding:7px 16px;font:600 13px Poppins,sans-serif;cursor:pointer}'
@@ -62,7 +62,7 @@
     if (tg) {
       const box = tg.querySelector('.w');
       const k = document.createElement('div'); k.className = 'tg'; k.id = 'tgK'; k.hidden = true; box.appendChild(k);
-      const o = document.createElement('section'); o.id = 'tgOut';
+      const o = document.createElement('section'); o.id = 'tgOut'; o.className = 'vh';
       o.innerHTML = '<div class="w"><div class="tg"><h3>✅ Tugas saya</h3><p>Masuk dengan kode panitia untuk melihat tugas sesuai peranmu.</p><button type="button" class="btn">Masuk panitia</button></div></div>';
       tg.after(o); o.querySelector('button').onclick = openLogin;
     }
@@ -96,7 +96,8 @@
     vt.innerHTML = m[3].map(t => `<a href="${url(t[0], t[1])}"${t[0] === id ? ' aria-current="page"' : ''}>${esc(t[2])}</a>`).join('');
     document.querySelectorAll('a[data-m]').forEach(a => { if (a.dataset.m === m[0]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (id === 'beranda') renderTiles();
-    if (id === 'tugas') { tugasOut(); renderK(); }
+    tugasOut();
+    if (id === 'tugas') renderK();
     if (scroll !== false) requestAnimationFrame(() => scrollTo(0, 0));
   }
   const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); return HERE.includes(h) ? h : DEF; };
